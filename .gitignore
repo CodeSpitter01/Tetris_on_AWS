@@ -1,0 +1,43 @@
+# =========================
+# Terraform
+# =========================
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Ignore local variable files
+*.tfvars
+*.auto.tfvars
+
+# KEEP this file tracked:
+# .terraform.lock.hcl
+
+# =========================
+# SSH PRIVATE KEYS
+# =========================
+**/tetris
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+
+# =========================
+# Ansible
+# =========================
+**/inventory.ini
+*.retry
+
+# =========================
+# Environment secrets
+# =========================
+.env
+.env.*
+
+# =========================
+# System files
+# =========================
+.DS_Store

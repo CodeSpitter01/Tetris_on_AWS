@@ -1,0 +1,22 @@
+---
+- name: setup nginx and play tetris
+  hosts: amazon
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: install nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: copy the tetris-game 'html' file ...
+      ansible.builtin.copy:
+        src: index.html
+        dest: /usr/share/nginx/html/
+
+    - name: enable and start nginx
+      ansible.builtin.systemd_service:
+        name: nginx
+        enabled: true
+        state: started
